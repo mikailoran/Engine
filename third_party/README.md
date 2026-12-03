@@ -9,7 +9,7 @@ files unmodified, trimmed to what the build needs, plus upstream's licence.
 | Directory | Version | Source (SHA-256 of what was downloaded) | Licence | Kept | Used by |
 |---|---|---|---|---|---|
 | `bx/` | commit `9e3fadf6f113` | [bkaradzic/bx](https://github.com/bkaradzic/bx), the commit pinned by the `bgfx.cmake` submodule | BSD-2-Clause | `include/`, `src/` | `engine_math`; bgfx when the runtime is on |
-| `cmake/bx.cmake` | bgfx.cmake `fb7480cbac04` | [bkaradzic/bgfx.cmake](https://github.com/bkaradzic/bgfx.cmake) `cmake/bx/bx.cmake` | CC0-1.0 | the file | builds `bx` when the runtime is off |
+| `cmake/bx.cmake` | bgfx.cmake `fb7480cbac04` | [bkaradzic/bgfx.cmake](https://github.com/bkaradzic/bgfx.cmake) `cmake/bx/bx.cmake` | CC0-1.0 | the file, with the author's email address removed from its header (see below) | builds `bx` when the runtime is off |
 | `googletest/` | v1.15.2 (commit `b514bdc898e2`) | [google/googletest](https://github.com/google/googletest), git tag | BSD-3-Clause | root `CMakeLists.txt`; `googletest/{CMakeLists.txt,cmake,include,src}` | `tests/` (gtest only, no gmock) |
 | `benchmark/` | v1.10.0 | [google/benchmark](https://github.com/google/benchmark) `v1.10.0.tar.gz` (`acc5c7c0fbed855c4aaa2d7c3c36fb82b0c15c28f4e151e3f679c2fc0aa404af`) | Apache-2.0 | `CMakeLists.txt`, `cmake/`, `include/`, `src/` | `bench/` |
 | `entt/` | v4.0.0 | [skypjack/entt](https://github.com/skypjack/entt) `v4.0.0.tar.gz` (`32a2ff2c72cb047dfd57306006ef238820b70da7c6ce4e7e8a507ac63365212e`) | MIT | `src/entt/` without `natvis/` | `bench/` |
@@ -37,7 +37,11 @@ so they still come from the network:
 2. Copy **only what builds** into `third_party/<name>/`, plus upstream's
    `LICENSE` (and `NOTICE`, if it has one). Leave docs, tests, examples, CI and
    IDE files out. Don't edit upstream files: if something needs changing, do
-   it from our CMake.
+   it from our CMake. One exception: the eval's archive checker rejects
+   personal webmail addresses (it flagged a Gmail one in `cmake/bx.cmake`),
+   so remove those where the licence allows it, and say so in the table.
+   Find them with
+   `git grep -n -i -E '@(gmail|googlemail|yahoo|hotmail|outlook|live|icloud|proton(mail)?|gmx|yandex)\.'`.
 3. Wire it in from the top-level `CMakeLists.txt`:
    - upstream CMake that works trimmed: `add_subdirectory(third_party/<name>
      SYSTEM)`, with its tests, install rules and `-Werror` switched off by
