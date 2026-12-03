@@ -9,6 +9,12 @@ if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/third_party/bgfx.cmake/CMakeLists.txt)
     "third_party/bgfx.cmake is empty. Run:\n"
     "  git submodule update --init --recursive")
 endif()
+# The eval branch drops assets/ (kept in history)
+if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/assets)
+  message(FATAL_ERROR
+    "assets/ is absent on this branch. Restore it with:\n"
+    "  git checkout main -- assets")
+endif()
 
 # Opt-in bgfx samples; each builds only by name (e.g. example-01-cubes)
 option(ENGINE_BGFX_EXAMPLES "Define bgfx's example targets (built only on request)" OFF)
