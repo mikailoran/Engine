@@ -1,0 +1,6 @@
+---
+# The root's checks, minus one false positive inside vendored flecs.h: every
+# typed flecs query reports its builder's `return *this` as a stack escape.
+InheritParentConfig: true
+Checks: >
+  -clang-analyzer-core.StackAddressEscape

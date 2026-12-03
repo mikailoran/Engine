@@ -29,28 +29,55 @@ It's not meant to be used by anyone else or have state of the art performance. R
 - **Modern C++20**: concepts, move semantics and compile-time type
   information keep the code type-safe and catch misuse at compile time.
 - **Data-driven scenes**: entities and components are loaded from JSON
-  ([assets/scenes/debug.json](assets/scenes/debug.json)).
+  (`assets/scenes/`, on `main`).
 - **Tested**: googletest suites for the ECS, the rotation maths and physics
   end to end. Physics runs headless, so its tests need no window.
 - **Tooling**: clang-tidy, clang-format, and git hooks that run the tests.
 
 ## Building
 
-Requires CMake 3.25+, a C++20 compiler and SDL3 development files (Fedora:
-`SDL3-devel`, Debian/Ubuntu: `libsdl3-dev`). Only tested on Linux (Wayland).
+Requires CMake 3.25+ and a C++20 compiler (with C, for flecs). Only tested on
+Linux. Every dependency of the default build is vendored in
+[third_party/](third_party/README.md), so it builds **without network access**:
 
 ```bash
-git clone --recurse-submodules <url>
 cmake -S . -B build/Debug -DCMAKE_BUILD_TYPE=Debug
 cmake --build build/Debug
-./build/Debug/launcher
+ctest --test-dir build/Debug --output-on-failure
 ```
 
-The configure step needs network access because it fetches Jolt Physics,
-nlohmann/json and googletest. Run the tests with:
+That builds the ECS (`ecs_core`), the maths (`engine_math`), their tests and
+the benchmarks. Time benchmarks from a Release build:
 
 ```bash
-ctest --test-dir build/Debug --output-on-failure
+cmake -S . -B build/Release -DCMAKE_BUILD_TYPE=Release
+cmake --build build/Release
+./build/Release/bench/ecs_bench
+```
+
+`ecs_bench` runs the same integration pass through this ECS,
+[EnTT](https://github.com/skypjack/entt) and
+[flecs](https://github.com/SanderMertens/flecs).
+
+| Option | Default | Builds |
+|---|---|---|
+| `ENGINE_BUILD_TESTS` | `ON` | `tests/`: googletest suites |
+| `ENGINE_BUILD_BENCHMARKS` | `ON` | `bench/`: Google Benchmark executables |
+| `ENGINE_BUILD_RUNTIME` | `OFF` | the renderer, physics, game, launcher and editor ([cmake/runtime.cmake](cmake/runtime.cmake)) |
+
+### The runtime (renderer, game, editor)
+
+`ENGINE_BUILD_RUNTIME=ON` needs network access (it fetches Jolt Physics), the
+bgfx submodule, `assets/` (removed from this branch, kept in history), SDL3
+development files (Fedora: `SDL3-devel`, Debian/Ubuntu: `libsdl3-dev`) and, for
+the editor, Qt 6.9+:
+
+```bash
+git submodule update --init --recursive
+git checkout "$(git rev-list -n 1 HEAD -- assets)~1" -- assets
+cmake -S . -B build/Debug -DCMAKE_BUILD_TYPE=Debug -DENGINE_BUILD_RUNTIME=ON
+cmake --build build/Debug
+./build/Debug/launcher
 ```
 
 The game starts in **play mode**, in first person: the mouse looks around,
@@ -65,5 +92,10 @@ clicking an object selects it.
 [bgfx.cmake](https://github.com/bkaradzic/bgfx.cmake),
 [Jolt Physics](https://github.com/jrouwe/JoltPhysics),
 [nlohmann/json](https://github.com/nlohmann/json),
-[googletest](https://github.com/google/googletest), and the Stanford Bunny
+[googletest](https://github.com/google/googletest),
+[Google Benchmark](https://github.com/google/benchmark),
+[EnTT](https://github.com/skypjack/entt),
+[flecs](https://github.com/SanderMertens/flecs), and the Stanford Bunny
 from the [Stanford 3D Scanning Repository](https://graphics.stanford.edu/data/3Dscanrep/).
+
+Versions and licences of the vendored copies: [third_party/README.md](third_party/README.md).
