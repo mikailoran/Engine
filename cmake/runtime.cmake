@@ -13,7 +13,7 @@ endif()
 if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/assets)
   message(FATAL_ERROR
     "assets/ is absent on this branch. Restore it with:\n"
-    "  git checkout main -- assets")
+    "  git checkout \"$(git rev-list -n 1 HEAD -- assets)~1\" -- assets")
 endif()
 
 # Opt-in bgfx samples; each builds only by name (e.g. example-01-cubes)
