@@ -60,13 +60,13 @@ fi
 case "$mode" in
   full)
     run-clang-tidy -p "$build_dir" -quiet -load "$plugin" \
-      "^$root/(src|tests)/.*\.cpp$"
+      "^$root/(src|tests|bench)/.*\.cpp$"
     ;;
   diff)
     # Absolute paths, so diagnostics match the full run's
-    git diff -U0 --no-color --dst-prefix="$root/" "$base" -- src tests |
+    git diff -U0 --no-color --dst-prefix="$root/" "$base" -- src tests bench |
       python3 "$tidy_diff" -p 0 -path "$build_dir" -quiet -load "$plugin" \
-        -regex "$root/(src|tests)/.*\.(cpp|h)"
+        -regex "$root/(src|tests|bench)/.*\.(cpp|h)"
     ;;
 esac 2>&1 |
   # Collapse "/x/../", drop blank lines and diagnostics repeated by other TUs

@@ -82,6 +82,17 @@ if(ENGINE_BUILD_TESTS)
   add_subdirectory(tests)
 endif()
 
+# --- Benchmarks -------------------------------------------------------------
+option(ENGINE_BUILD_BENCHMARKS "Build the benchmarks" ON)
+if(ENGINE_BUILD_BENCHMARKS)
+  # Vendored Google Benchmark v1.10.0, library only
+  set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+  set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+  set(BENCHMARK_ENABLE_WERROR OFF CACHE BOOL "" FORCE)
+  add_subdirectory(third_party/benchmark SYSTEM)
+  add_subdirectory(bench)
+endif()
+
 # --- Git hooks --------------------------------------------------------------
 option(ENGINE_INSTALL_GIT_HOOKS "Point git's core.hooksPath at .githooks" ON)
 
