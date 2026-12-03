@@ -24,6 +24,10 @@ set(BGFX_BUILD_EXAMPLE_COMMON ON CACHE BOOL "" FORCE)
 set(BGFX_BUILD_TOOLS ON CACHE BOOL "" FORCE)
 # Meshes load as glTF at runtime (ADR 0010), so geometryc is unused
 set(BGFX_BUILD_TOOLS_GEOMETRY OFF CACHE BOOL "" FORCE)
+# bin2c is unused, and the vendored bx below omits its tools/
+set(BGFX_BUILD_TOOLS_BIN2C OFF CACHE BOOL "" FORCE)
+# bgfx.cmake builds bx from the vendored copy (submodule's pinned commit)
+set(BX_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/bx CACHE STRING "" FORCE)
 add_subdirectory(third_party/bgfx.cmake SYSTEM)
 
 # --- ECS core ---------------------------------------------------------------
