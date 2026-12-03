@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(engine LANGUAGES CXX)
+project(engine LANGUAGES C CXX)
 
 # Build build/compile_commands.json for clangd and clang-tidy.
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -65,6 +65,23 @@ set_target_properties(engine_math PROPERTIES
   CXX_STANDARD_REQUIRED ON
   CXX_EXTENSIONS OFF
 )
+
+# --- Comparison ECS libraries ----------------------------------------------
+# Vendored EnTT v4.0.0 (headers) and flecs v4.2.0 (amalgamated C), as baselines
+add_library(entt INTERFACE)
+target_include_directories(entt SYSTEM INTERFACE
+  ${CMAKE_CURRENT_SOURCE_DIR}/third_party/entt/src)
+target_compile_features(entt INTERFACE cxx_std_20)
+
+# Built only when something links it
+add_library(flecs STATIC EXCLUDE_FROM_ALL
+  third_party/flecs/distr/flecs.c)
+target_include_directories(flecs SYSTEM PUBLIC
+  ${CMAKE_CURRENT_SOURCE_DIR}/third_party/flecs/distr)
+find_package(Threads REQUIRED)
+target_link_libraries(flecs PRIVATE Threads::Threads m)
+# Vendored C: its warnings aren't ours to fix (SYSTEM covers headers only)
+target_compile_options(flecs PRIVATE -w)
 
 # --- Runtime ----------------------------------------------------------------
 if(ENGINE_BUILD_RUNTIME)

@@ -2,7 +2,8 @@
 add_executable(ecs_bench
   ecs_bench.cpp)
 
-target_link_libraries(ecs_bench PRIVATE ecs_core benchmark::benchmark_main)
+target_link_libraries(ecs_bench PRIVATE ecs_core entt flecs
+  benchmark::benchmark_main)
 
 target_compile_options(ecs_bench PRIVATE -Wall -Wextra -Wpedantic)
 
