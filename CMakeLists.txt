@@ -72,10 +72,13 @@ if(ENGINE_BUILD_RUNTIME)
 endif()
 
 # --- Tests ------------------------------------------------------------------
-# Off-switch so a plain game build never triggers googletest's network fetch.
-option(ENGINE_BUILD_TESTS "Build the ECS unit tests" ON)
+option(ENGINE_BUILD_TESTS "Build the unit tests" ON)
 if(ENGINE_BUILD_TESTS)
   enable_testing()
+  # Vendored googletest v1.15.2, gtest only
+  set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
+  set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+  add_subdirectory(third_party/googletest SYSTEM)
   add_subdirectory(tests)
 endif()
 
