@@ -39,39 +39,6 @@ set_target_properties(math_tests PROPERTIES
   CXX_EXTENSIONS OFF
 )
 
-add_executable(physics_tests
-  physics/character_test.cpp
-  physics/ray_cast_test.cpp
-  physics/physics_system_test.cpp)
-
-target_link_libraries(physics_tests PRIVATE engine_physics_system engine_math
-  GTest::gtest_main)
-
-target_compile_options(physics_tests PRIVATE -Wall -Wextra -Wpedantic)
-
-set_target_properties(physics_tests PROPERTIES
-  CXX_STANDARD 20
-  CXX_STANDARD_REQUIRED ON
-  CXX_EXTENSIONS OFF
-)
-
-add_executable(asset_tests
-  assets/gltf_reader_test.cpp
-  assets/bone_parts_test.cpp)
-
-target_link_libraries(asset_tests PRIVATE engine_assets GTest::gtest_main)
-# Reads the source tree's assets, not the copies beside the executable
-target_compile_definitions(asset_tests PRIVATE
-  ENGINE_ASSET_DIR="${PROJECT_SOURCE_DIR}/assets")
-
-target_compile_options(asset_tests PRIVATE -Wall -Wextra -Wpedantic)
-
-set_target_properties(asset_tests PROPERTIES
-  CXX_STANDARD 20
-  CXX_STANDARD_REQUIRED ON
-  CXX_EXTENSIONS OFF
-)
-
 # Gameplay rules that need no engine: header-only, so only src/ is needed
 add_executable(game_tests
   game/health_test.cpp)
@@ -90,6 +57,43 @@ set_target_properties(game_tests PROPERTIES
 include(GoogleTest)
 gtest_discover_tests(ecs_tests)
 gtest_discover_tests(math_tests)
-gtest_discover_tests(physics_tests)
-gtest_discover_tests(asset_tests)
 gtest_discover_tests(game_tests)
+
+# Jolt and glTF suites, built only with the runtime
+if(ENGINE_BUILD_RUNTIME)
+  add_executable(physics_tests
+    physics/character_test.cpp
+    physics/ray_cast_test.cpp
+    physics/physics_system_test.cpp)
+
+  target_link_libraries(physics_tests PRIVATE engine_physics_system engine_math
+    GTest::gtest_main)
+
+  target_compile_options(physics_tests PRIVATE -Wall -Wextra -Wpedantic)
+
+  set_target_properties(physics_tests PROPERTIES
+    CXX_STANDARD 20
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF
+  )
+
+  add_executable(asset_tests
+    assets/gltf_reader_test.cpp
+    assets/bone_parts_test.cpp)
+
+  target_link_libraries(asset_tests PRIVATE engine_assets GTest::gtest_main)
+  # Reads the source tree's assets, not the copies beside the executable
+  target_compile_definitions(asset_tests PRIVATE
+    ENGINE_ASSET_DIR="${PROJECT_SOURCE_DIR}/assets")
+
+  target_compile_options(asset_tests PRIVATE -Wall -Wextra -Wpedantic)
+
+  set_target_properties(asset_tests PROPERTIES
+    CXX_STANDARD 20
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF
+  )
+
+  gtest_discover_tests(physics_tests)
+  gtest_discover_tests(asset_tests)
+endif()
