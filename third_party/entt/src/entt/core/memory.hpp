@@ -171,7 +171,7 @@ struct uses_allocator_construction<stl::pair<Type, Other>> {
 /**
  * @brief Uses-allocator construction utility (waiting for C++20).
  *
- * Primarily intended for internal use. Prepares the argument list needed to
+ * Primarily used by EnTT itself. Prepares the argument list needed to
  * create an object of a given type by means of uses-allocator construction.
  *
  * @tparam Type Type to return arguments for.
@@ -188,7 +188,7 @@ constexpr auto uses_allocator_construction_args(const auto &allocator, Args &&..
 /**
  * @brief Uses-allocator construction utility (waiting for C++20).
  *
- * Primarily intended for internal use. Creates an object of a given type by
+ * Primarily used by EnTT itself. Creates an object of a given type by
  * means of uses-allocator construction.
  *
  * @tparam Type Type of object to create.
@@ -205,7 +205,7 @@ constexpr Type make_obj_using_allocator(const auto &allocator, Args &&...args) {
 /**
  * @brief Uses-allocator construction utility (waiting for C++20).
  *
- * Primarily intended for internal use. Creates an object of a given type by
+ * Primarily used by EnTT itself. Creates an object of a given type by
  * means of uses-allocator construction at an uninitialized memory location.
  *
  * @tparam Type Type of object to create.

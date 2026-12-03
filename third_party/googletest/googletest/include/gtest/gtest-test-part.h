@@ -166,7 +166,7 @@ namespace internal {
 // current test part result reporter. Besides checking if fatal failures were
 // reported, it only delegates the reporting to the former result reporter.
 // The original result reporter is restored in the destructor.
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 class GTEST_API_ HasNewFatalFailureHelper
     : public TestPartResultReporterInterface {
  public:

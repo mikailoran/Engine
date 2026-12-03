@@ -33,10 +33,10 @@
 // included by any test program that uses Google Test.
 //
 // IMPORTANT NOTE: Due to limitation of the C++ language, we have to
-// leave some internal implementation details in this header file.
+// leave some implementation details in this header file.
 // They are clearly marked by comments like this:
 //
-//   // INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+//   // Implementation detail, not part of the public API.
 //
 // Such code is NOT meant to be used by a user directly, and is subject
 // to CHANGE WITHOUT NOTICE.  Therefore DO NOT DEPEND ON IT in a user
@@ -1122,7 +1122,7 @@ class GTEST_API_ UnitTest {
   //
   // This method can only be called from the main thread.
   //
-  // INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+  // Implementation detail, not part of the public API.
   int Run() GTEST_MUST_USE_RESULT_;
 
   // Returns the working directory when the first TEST() or TEST_F()
@@ -1148,7 +1148,7 @@ class GTEST_API_ UnitTest {
   // Returns the ParameterizedTestSuiteRegistry object used to keep track of
   // value-parameterized tests and instantiate and register them.
   //
-  // INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+  // Implementation detail, not part of the public API.
   internal::ParameterizedTestSuiteRegistry& parameterized_test_registry()
       GTEST_LOCK_EXCLUDED_(mutex_);
 
@@ -1453,7 +1453,7 @@ AssertionResult CmpHelperOpFailure(const char* expr1, const char* expr2,
 // ASSERT_?? and EXPECT_??.  It is here just to avoid copy-and-paste
 // of similar code.
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 
 #define GTEST_IMPL_CMP_HELPER_(op_name, op)                                \
   template <typename T1, typename T2>                                      \
@@ -1466,7 +1466,7 @@ AssertionResult CmpHelperOpFailure(const char* expr1, const char* expr2,
     }                                                                      \
   }
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 
 // Implements the helper function for {ASSERT|EXPECT}_NE
 GTEST_IMPL_CMP_HELPER_(NE, !=)
@@ -1483,42 +1483,42 @@ GTEST_IMPL_CMP_HELPER_(GT, >)
 
 // The helper function for {ASSERT|EXPECT}_STREQ.
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 GTEST_API_ AssertionResult CmpHelperSTREQ(const char* s1_expression,
                                           const char* s2_expression,
                                           const char* s1, const char* s2);
 
 // The helper function for {ASSERT|EXPECT}_STRCASEEQ.
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 GTEST_API_ AssertionResult CmpHelperSTRCASEEQ(const char* s1_expression,
                                               const char* s2_expression,
                                               const char* s1, const char* s2);
 
 // The helper function for {ASSERT|EXPECT}_STRNE.
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 GTEST_API_ AssertionResult CmpHelperSTRNE(const char* s1_expression,
                                           const char* s2_expression,
                                           const char* s1, const char* s2);
 
 // The helper function for {ASSERT|EXPECT}_STRCASENE.
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 GTEST_API_ AssertionResult CmpHelperSTRCASENE(const char* s1_expression,
                                               const char* s2_expression,
                                               const char* s1, const char* s2);
 
 // Helper function for *_STREQ on wide strings.
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 GTEST_API_ AssertionResult CmpHelperSTREQ(const char* s1_expression,
                                           const char* s2_expression,
                                           const wchar_t* s1, const wchar_t* s2);
 
 // Helper function for *_STRNE on wide strings.
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 GTEST_API_ AssertionResult CmpHelperSTRNE(const char* s1_expression,
                                           const char* s2_expression,
                                           const wchar_t* s1, const wchar_t* s2);
@@ -1577,7 +1577,7 @@ namespace internal {
 //
 //   RawType: the raw floating-point type (either float or double)
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 template <typename RawType>
 AssertionResult CmpHelperFloatingPointEQ(const char* lhs_expression,
                                          const char* rhs_expression,
@@ -1603,14 +1603,14 @@ AssertionResult CmpHelperFloatingPointEQ(const char* lhs_expression,
 
 // Helper function for implementing ASSERT_NEAR.
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 GTEST_API_ AssertionResult DoubleNearPredFormat(const char* expr1,
                                                 const char* expr2,
                                                 const char* abs_error_expr,
                                                 double val1, double val2,
                                                 double abs_error);
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 // A class that enables one to stream messages to assertion macros
 class GTEST_API_ AssertHelper {
  public:

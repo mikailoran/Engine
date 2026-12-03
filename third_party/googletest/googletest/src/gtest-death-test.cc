@@ -133,7 +133,7 @@ GTEST_DEFINE_string_(
     "which a success code may be sent, all separated by "
     "the '|' characters.  This flag is specified if and only if the "
     "current process is a sub-process launched for running a thread-safe "
-    "death test.  FOR INTERNAL USE ONLY.");
+    "death test.  Google Test sets it itself.");
 
 namespace testing {
 

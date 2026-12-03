@@ -129,7 +129,7 @@
 namespace testing {
 
 // Definitions in the internal* namespaces are subject to change without notice.
-// DO NOT USE THEM IN USER CODE!
+// They are not part of the public API.
 namespace internal {
 
 template <typename T>
@@ -370,7 +370,7 @@ void PrintWithFallback(const T& value, ::std::ostream* os) {
 // know whether the pointer is supposed to point to a NUL-terminated
 // string, and thus want to print it as a pointer to be safe.
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 
 // The default case.
 template <typename ToPrint, typename OtherOperand>
@@ -454,7 +454,7 @@ GTEST_IMPL_FORMAT_C_STRING_AS_STRING_(const wchar_t, ::std::wstring);
 // char* or void*, and print it as a C string when it is compared
 // against an std::string object, for example.
 //
-// INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+// Implementation detail, not part of the public API.
 template <typename T1, typename T2>
 std::string FormatForComparisonFailureMessage(const T1& value,
                                               const T2& /* other_operand */) {
