@@ -78,7 +78,7 @@ struct PrintToStringParamName {
 
 namespace internal {
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 // Utility Functions
 
 // Outputs a message explaining invalid registration of different
@@ -374,7 +374,7 @@ class ValuesInIteratorRangeGenerator : public ParamGeneratorInterface<T> {
   const ContainerType container_;
 };  // class ValuesInIteratorRangeGenerator
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // Default parameterized test name generator, returns a string containing the
 // integer test parameter index.
@@ -390,7 +390,7 @@ void TestNotEmpty() {
 template <typename T = int>
 void TestNotEmpty(const T&) {}
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // Stores a parameter value and later creates tests parameterized with that
 // value.
@@ -412,7 +412,7 @@ class ParameterizedTestFactory : public TestFactoryBase {
   ParameterizedTestFactory& operator=(const ParameterizedTestFactory&) = delete;
 };
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // TestMetaFactoryBase is a base class for meta-factories that create
 // test factories for passing into MakeAndRegisterTestInfo function.
@@ -424,7 +424,7 @@ class TestMetaFactoryBase {
   virtual TestFactoryBase* CreateTestFactory(ParamType parameter) = 0;
 };
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // TestMetaFactory creates test factories for passing into
 // MakeAndRegisterTestInfo function. Since MakeAndRegisterTestInfo receives
@@ -449,7 +449,7 @@ class TestMetaFactory
   TestMetaFactory& operator=(const TestMetaFactory&) = delete;
 };
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // ParameterizedTestSuiteInfoBase is a generic interface
 // to ParameterizedTestSuiteInfo classes. ParameterizedTestSuiteInfoBase
@@ -483,10 +483,10 @@ class ParameterizedTestSuiteInfoBase {
       const ParameterizedTestSuiteInfoBase&) = delete;
 };
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
-// Report a the name of a test_suit as safe to ignore
-// as the side effect of construction of this type.
+// Records a test suite's name as allowed to stay uninstantiated,
+// as the side effect of constructing this type.
 struct GTEST_API_ MarkAsIgnored {
   explicit MarkAsIgnored(const char* test_suite);
 };
@@ -494,7 +494,7 @@ struct GTEST_API_ MarkAsIgnored {
 GTEST_API_ void InsertSyntheticTestCase(const std::string& name,
                                         CodeLocation location, bool has_test_p);
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // ParameterizedTestSuiteInfo accumulates tests obtained from TEST_P
 // macro invocations for a particular test suite and generators
@@ -682,7 +682,7 @@ template <class TestCase>
 using ParameterizedTestCaseInfo = ParameterizedTestSuiteInfo<TestCase>;
 #endif  //  GTEST_REMOVE_LEGACY_TEST_CASEAPI_
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // ParameterizedTestSuiteRegistry contains a map of
 // ParameterizedTestSuiteInfoBase classes accessed by test suite names. TEST_P

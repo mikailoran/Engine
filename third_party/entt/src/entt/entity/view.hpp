@@ -202,7 +202,7 @@ class basic_view;
 
 /**
  * @brief Basic storage view implementation.
- * @warning For internal use only, backward compatibility not guaranteed.
+ * @warning Implementation detail of EnTT, backward compatibility not guaranteed.
  * @tparam Type Common type among all storage types.
  * @tparam Checked True to enable the tombstone check, false otherwise.
  * @tparam Get Number of storage iterated by the view.
@@ -667,7 +667,7 @@ public:
 
 /**
  * @brief Basic storage view implementation.
- * @warning For internal use only, backward compatibility not guaranteed.
+ * @warning Implementation detail of EnTT, backward compatibility not guaranteed.
  * @tparam Type Common type among all storage types.
  * @tparam Policy Storage policy.
  */

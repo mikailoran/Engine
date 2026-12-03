@@ -1101,7 +1101,7 @@ inline void FlushInfoLog() { fflush(nullptr); }
 #endif  // !defined(GTEST_LOG_)
 
 #if !defined(GTEST_CHECK_)
-// INTERNAL IMPLEMENTATION - DO NOT USE.
+// Implementation detail, not part of the public API.
 //
 // GTEST_CHECK_ is an all-mode assert. It aborts the program if the condition
 // is not satisfied.
@@ -1156,7 +1156,7 @@ struct ConstRef<T&> {
 #define GTEST_REFERENCE_TO_CONST_(T) \
   typename ::testing::internal::ConstRef<T>::type
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // Use ImplicitCast_ as a safe version of static_cast for upcasting in
 // the type hierarchy (e.g. casting a Foo* to a SuperclassOfFoo* or a

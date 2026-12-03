@@ -88,7 +88,7 @@ TYPED_TEST(FooTest, HasPropertyA) { ... }
 // class that generates custom test name suffixes based on the type. This should
 // be a class which has a static template function GetName(int index) returning
 // a string for each type. The provided integer index equals the index of the
-// type in the provided type list. In many cases the index can be ignored.
+// type in the provided type list. In many cases the index goes unused.
 //
 // For example:
 //   class MyTypeNames {
@@ -177,7 +177,7 @@ INSTANTIATE_TYPED_TEST_SUITE_P(My, FooTest, MyTypes);
 
 // Implements typed tests.
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // Expands to the name of the typedef for the type parameters of the
 // given test suite.
@@ -233,21 +233,21 @@ INSTANTIATE_TYPED_TEST_SUITE_P(My, FooTest, MyTypes);
 
 // Implements type-parameterized tests.
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // Expands to the namespace name that the type-parameterized tests for
 // the given type-parameterized test suite are defined in.  The exact
 // name of the namespace is subject to change without notice.
 #define GTEST_SUITE_NAMESPACE_(TestSuiteName) gtest_suite_##TestSuiteName##_
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
+// Implementation detail, not part of the public API.
 //
 // Expands to the name of the variable used to remember the names of
 // the defined tests in the given test suite.
 #define GTEST_TYPED_TEST_SUITE_P_STATE_(TestSuiteName) \
   gtest_typed_test_suite_p_state_##TestSuiteName##_
 
-// INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE DIRECTLY.
+// Implementation detail, not part of the public API.
 //
 // Expands to the name of the variable used to remember the names of
 // the registered tests in the given test suite.

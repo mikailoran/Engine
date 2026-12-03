@@ -1,3 +1,4 @@
+// Modified for this project: comments reworded (see third_party/README.md).
 #ifndef BENCHMARK_MUTEX_H_
 #define BENCHMARK_MUTEX_H_
 
@@ -10,7 +11,7 @@
 // The attributes can be safely erased when compiling with other compilers.
 //
 // Whether the annotations below are needed is a property of the compiler, not
-// of the build: whoever compiles this may pass -Wthread-safety without saying
+// of the build: a build may pass -Wthread-safety without saying
 // so (Bazel's default toolchain adds it whenever the compiler accepts it), and
 // the wrappers then get analyzed with their own annotations erased -- so
 // Mutex::lock() is seen acquiring mut_ and never releasing it, which is an

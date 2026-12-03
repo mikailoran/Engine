@@ -1,3 +1,4 @@
+// Modified for this project: comments reworded (see third_party/README.md).
 // Copyright 2015 Google Inc. All rights reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -190,8 +191,7 @@ IterationCount ComputeIters(const benchmark::internal::BenchmarkInstance& b,
     return b.iterations();
   }
 
-  // We've already concluded that this flag is currently used to pass
-  // iters but do a check here again anyway.
+  // At this point the flag carries iters; verify it again regardless.
   BM_CHECK(iters_or_time.tag == BenchTimeType::ITERS);
   return iters_or_time.iters;
 }

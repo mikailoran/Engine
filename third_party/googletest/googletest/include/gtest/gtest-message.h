@@ -32,10 +32,10 @@
 // This header file defines the Message class.
 //
 // IMPORTANT NOTE: Due to limitation of the C++ language, we have to
-// leave some internal implementation details in this header file.
+// leave some implementation details in this header file.
 // They are clearly marked by comments like this:
 //
-//   // INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+//   // Implementation detail, not part of the public API.
 //
 // Such code is NOT meant to be used by a user directly, and is subject
 // to CHANGE WITHOUT NOTICE.  Therefore DO NOT DEPEND ON IT in a user
@@ -215,7 +215,7 @@ class GTEST_API_ Message {
   // Gets the text streamed to this object so far as an std::string.
   // Each '\0' character in the buffer is replaced with "\\0".
   //
-  // INTERNAL IMPLEMENTATION - DO NOT USE IN A USER PROGRAM.
+  // Implementation detail, not part of the public API.
   std::string GetString() const;
 
  private:
